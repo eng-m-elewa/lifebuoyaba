@@ -15,7 +15,7 @@
       ['index.html', 'Home'], ['services.html', 'Services'],
       ['qba-courses.html', 'QBA Courses'], ['about.html', 'About'],
       ['contact.html', 'Contact'],
-      ['http://localhost/', 'Platform', true]
+      ['https://lifebuoyaba.elewa.tech', 'Platform', true]
     ].map(function (l) {
       return '<a href="' + l[0] + '"' + (l[2] ? ' target="_blank" rel="noopener noreferrer"' : '') +
         ' class="py-2 px-3 rounded-lg text-[#1E3A5F] font-medium hover:bg-gray-100">' + l[1] + '</a>';
