@@ -119,3 +119,26 @@ Per owner feedback after visual review:
 - **Hardened `verify.js`:** Added an automatic CSS utility class check verifying every class used in all `10` HTML files exists in `assets/style.css` or `assets/brand.css`, and asserting zero leftover links to `ar/`.
 - **Navigation label updates:** Renamed `QBA Courses` → `Training Courses` (header, footer Quick Links, and mobile nav; kept `qba-courses.html` URL unchanged) and renamed the LMS button `Platform` → `Courses` (header and mobile nav).
 - **Re-verification:** `node tools/build.js` (`10` HTML pages + `sitemap.xml` with `9` URLs) → `node verify.js` (**`ALL CHECKS PASSED`**) → local HTTP E2E (**`0` failures**, `200` on all 10 pages + assets, `404` on `/ar/*` and unknown paths).
+
+---
+
+## 6. Live Production Deployment (`2026-12-23`)
+
+Both the marketing site (`https://lifebuoyaba.com/`) and the `Lifebuoy-Academy` theme update (`https://learn.lifebuoyaba.com/`) were deployed safely to Hostinger (`u421422045@189.12.196.220:65002`):
+
+- **Marketing Site Backup:** `/home/u421422045/domains/lifebuoyaba.com/backups/site-pre-deploy-20261223-144013.tar.gz` (`850K`, `chmod 600`, `--exclude=learn`).
+- **Symlink Safety & `.htaccess` Isolation:** Scoped all rewrite rules and `ErrorDocument` in `.htaccess` strictly to `lifebuoyaba.com` / `www.lifebuoyaba.com`, and preserved `public_html/learn -> /home/u421422045/moodle-lifebuoy/public` intact.
+- **Contact Form Config (`contact-config.php`):** Generated directly on the server (`chmod 0600`, `477 B`, `php -l` passed) using live Moodle SMTP credentials for `noreply@lifebuoyaba.com` (`smtp.hostinger.com:465` SSL, `recaptcha_secret` kept empty until a frontend token is added). Zero secrets printed or committed.
+- **LMS Theme Deployment (`8540369`):** Executed `pack-release.php` + `deploy-prod.sh` (backup saved to `/home/u421422045/domains/lifebuoyaba.com/backups/pre-fix-20261223-144037`, retained count `4`), updated all 4 custom components, and purged Moodle caches.
+
+### Live Verification Matrix (`2026-12-23`, `0` Failures)
+- All `9` indexable HTML pages + `assets/brand.css?v=4`, `assets/app.js?v=4`, `assets/LOGO.webp`, `assets/favicon.ico`, `sitemap.xml`, `robots.txt` → **`HTTP 200`**.
+- `https://lifebuoyaba.com/` (with and without cache-buster) serves **`Training Courses`**, **`Courses`**, `brand.css?v=4`, `app.js?v=4`, and zero `elewa.tech`.
+- `http://lifebuoyaba.com/` → **`301`** → `https://lifebuoyaba.com/`.
+- `https://www.lifebuoyaba.com/` → **`301`** → `https://lifebuoyaba.com/`.
+- `https://lifebuoyaba.com/learn/` → **`301`** → `https://learn.lifebuoyaba.com/`.
+- `https://lifebuoyaba.com/QBA-Courses` → **`301`** → `https://lifebuoyaba.com/qba-courses.html`.
+- `https://lifebuoyaba.com/contact-config.php` → **`403 Forbidden`**.
+- `POST https://lifebuoyaba.com/contact.php`: incomplete payload → **`422`**; honeypot payload → **`200` (`ok: true`)**.
+- `https://learn.lifebuoyaba.com/` → **`303`** → `/login/index.php` (**`200`**, contains `<a href="https://lifebuoyaba.com/" ... class="lb-footer-link">Main Website</a>`).
+- **Minor Note:** Unknown paths return `HTTP 404` with Hostinger's default `/htdocs_error/page_not_found.svg` page rather than `/404.html` because Hostinger/LiteSpeed did not apply the `<If>`-wrapped `ErrorDocument`; `https://lifebuoyaba.com/404.html` itself is live (`200`). Purge Hostinger CDN cache from hPanel if any edge node still caches an older unversioned asset.

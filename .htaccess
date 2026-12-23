@@ -1,5 +1,7 @@
 # Lifebuoy ABA LLC — Production Apache Configuration (Hostinger)
 # Deployed to: /home/u421422045/domains/lifebuoyaba.com/public_html/.htaccess
+# Note: Every rewrite rule and ErrorDocument is strictly scoped to lifebuoyaba.com / www.lifebuoyaba.com
+#       so the public_html/learn symlink (learn.lifebuoyaba.com) remains completely isolated.
 
 Options -Indexes
 ServerSignature Off
@@ -7,28 +9,40 @@ ServerSignature Off
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # 1. Force HTTPS + non-www apex domain (301 permanent)
+  # 1. Force HTTPS + non-www apex domain (301 permanent) — apex/www only
+  RewriteCond %{HTTP_HOST} ^(www\.)?lifebuoyaba\.com$ [NC]
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\.lifebuoyaba\.com$ [NC]
   RewriteRule ^(.*)$ https://lifebuoyaba.com/$1 [R=301,L]
 
-  # 2. Redirect /learn/ to the dedicated Moodle LMS subdomain
+  # 2. Redirect lifebuoyaba.com/learn or /learn/ cleanly to learn.lifebuoyaba.com
+  RewriteCond %{HTTP_HOST} ^(www\.)?lifebuoyaba\.com$ [NC]
   RewriteRule ^learn(?:/.*)?$ https://learn.lifebuoyaba.com/ [R=301,L]
 
-  # 3. Redirect legacy Base44 clean routes to static HTML pages (301)
+  # 3. Redirect legacy Base44 clean routes to static HTML pages (301) — apex/www only
+  RewriteCond %{HTTP_HOST} ^(www\.)?lifebuoyaba\.com$ [NC]
   RewriteRule ^Home/?$ / [R=301,L,NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?lifebuoyaba\.com$ [NC]
   RewriteRule ^About/?$ /about.html [R=301,L,NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?lifebuoyaba\.com$ [NC]
   RewriteRule ^Services/?$ /services.html [R=301,L,NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?lifebuoyaba\.com$ [NC]
   RewriteRule ^QBA-Courses/?$ /qba-courses.html [R=301,L,NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?lifebuoyaba\.com$ [NC]
   RewriteRule ^Contact/?$ /contact.html [R=301,L,NC]
 
-  # 4. Block direct HTTP access to internal/dev directories and files
+  # 4. Block direct HTTP access to internal/dev directories and files — apex/www only
+  RewriteCond %{HTTP_HOST} ^(www\.)?lifebuoyaba\.com$ [NC]
   RewriteRule ^(\.git|docs|src|tools)(/|$) - [F,L]
+  RewriteCond %{HTTP_HOST} ^(www\.)?lifebuoyaba\.com$ [NC]
   RewriteRule ^(contact-config(\.example)?\.php|serve\.js|verify\.js|README\.md)$ - [F,L,NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?lifebuoyaba\.com$ [NC]
   RewriteRule \.(bat|ps1|md|sh|sql|log)$ - [F,L,NC]
 </IfModule>
 
-ErrorDocument 404 /404.html
+<If "%{HTTP_HOST} =~ /^(www\.)?lifebuoyaba\.com$/i">
+  ErrorDocument 404 /404.html
+</If>
 
 # Security headers
 <IfModule mod_headers.c>
@@ -38,6 +52,8 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header always set Content-Security-Policy "upgrade-insecure-requests"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
 </IfModule>
 
 # Long-lived caching for versioned/static assets
