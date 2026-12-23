@@ -178,10 +178,12 @@ function send_smtp_mail(array $cfg, string $subject, string $body, string $reply
             'Subject: ' . encode_mime_header($subject),
             'MIME-Version: 1.0',
             'Content-Type: text/plain; charset=UTF-8',
-            'Content-Transfer-Encoding: base64',
+            'Content-Transfer-Encoding: quoted-printable',
         ];
 
-        $payload = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($body), 76, "\r\n");
+        $normalizedBody = preg_replace('/\r\n|\r|\n/', "\r\n", $body);
+        $encodedBody = quoted_printable_encode($normalizedBody);
+        $payload = implode("\r\n", $headers) . "\r\n\r\n" . $encodedBody;
         // Escape leading dots (RFC 5321 transparency)
         $payload = preg_replace('/^\./m', '..', $payload);
         fwrite($fp, $payload . "\r\n.\r\n");
@@ -277,7 +279,7 @@ if (!empty($config['recaptcha_secret'])) {
 }
 
 $serviceLabel = $services[$serviceKey];
-$subject = '[Lifebuoy ABA LLC] New Inquiry: ' . $serviceLabel . ' — ' . $name;
+$subject = 'New Inquiry — ' . $serviceLabel . ' (' . $name . ')';
 $bodyLines = [
     'New website inquiry submitted via https://lifebuoyaba.com/contact.html',
     str_repeat('-', 58),
