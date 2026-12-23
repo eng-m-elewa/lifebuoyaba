@@ -1,5 +1,5 @@
 // Tiny static file server for local review — zero dependencies.
-// Supports /ar/, legacy Base44 aliases, 404.html, WebP/WOFF2, and mock POST /contact.php.
+// Supports legacy Base44 aliases, 404.html, WebP, and mock POST /contact.php.
 // Usage: node serve.js [port]
 'use strict';
 
@@ -35,9 +35,7 @@ const aliases = {
   '/QBA-Courses': '/qba-courses.html',
   '/qba-courses': '/qba-courses.html',
   '/Contact': '/contact.html',
-  '/contact': '/contact.html',
-  '/ar': '/ar/index.html',
-  '/ar/': '/ar/index.html'
+  '/contact': '/contact.html'
 };
 
 function handleContactMock(req, res) {

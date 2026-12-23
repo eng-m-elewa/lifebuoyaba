@@ -1,39 +1,26 @@
 // Lifebuoy ABA LLC — site interactions (zero dependencies).
-// Handles bilingual mobile navigation, ?service= prefill, and real form submission to contact.php.
+// Handles mobile navigation, ?service= prefill, and real form submission to contact.php.
 (function () {
   'use strict';
 
-  var isAr = document.documentElement.lang === 'ar';
-
-  // ---- Bilingual mobile navigation ----
+  // ---- Mobile navigation ----
   var header = document.querySelector('header');
   var toggle = header && header.querySelector('button.md\\:hidden');
   if (toggle && header) {
     var menu = document.createElement('nav');
     menu.id = 'mobile-nav';
-    menu.setAttribute('aria-label', isAr ? 'قائمة الجوال' : 'Mobile');
+    menu.setAttribute('aria-label', 'Mobile');
     menu.className = 'md:hidden bg-white border-t border-gray-100 px-4 py-4 flex flex-col gap-2';
     menu.style.display = 'none';
 
-    var links = isAr
-      ? [
-          ['index.html', 'الرئيسية'],
-          ['qba-courses.html', 'دورات QABA'],
-          ['../services.html', 'الخدمات (EN)'],
-          ['../about.html', 'عن المؤسسة (EN)'],
-          ['../contact.html', 'تواصل معنا'],
-          ['https://learn.lifebuoyaba.com/?lang=ar', 'المنصة التعليمية', true],
-          ['../index.html', 'English Version']
-        ]
-      : [
-          ['index.html', 'Home'],
-          ['services.html', 'Services'],
-          ['qba-courses.html', 'QBA Courses'],
-          ['about.html', 'About'],
-          ['contact.html', 'Contact'],
-          ['https://learn.lifebuoyaba.com', 'Platform', true],
-          ['ar/index.html', 'العربية']
-        ];
+    var links = [
+      ['index.html', 'Home'],
+      ['services.html', 'Services'],
+      ['qba-courses.html', 'Training Courses'],
+      ['about.html', 'About'],
+      ['contact.html', 'Contact'],
+      ['https://learn.lifebuoyaba.com', 'Courses', true]
+    ];
 
     menu.innerHTML = links
       .map(function (l) {

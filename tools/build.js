@@ -1,6 +1,6 @@
 /**
  * Zero-dependency static site builder for Lifebuoy ABA LLC.
- * Composes src/partials/* + src/pages/*.html into valid root & ar/ HTML files,
+ * Composes src/partials/* + src/pages/*.html into valid HTML files,
  * sitemap.xml, and robots.txt.
  *
  * Usage: node tools/build.js
@@ -14,7 +14,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
 const SITE = 'https://lifebuoyaba.com';
 const OG_IMAGE = `${SITE}/assets/img-06.jpg`;
-const ASSET_VER = 'v=3';
+const ASSET_VER = 'v=4';
 
 const NAV_ACTIVE = 'px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-[#1E3A5F] text-white';
 const NAV_IDLE = 'px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 text-gray-600 hover:text-[#1E3A5F] hover:bg-gray-100';
@@ -103,172 +103,96 @@ const pages = [
   {
     src: 'src/pages/index.raw.html',
     out: 'index.html',
-    lang: 'en',
-    dir: 'ltr',
     nav: 'home',
     title: 'Lifebuoy ABA LLC — Applied Behavior Analysis Therapy & QABA Training',
     description: 'Compassionate, evidence-based Applied Behavior Analysis (ABA) therapy in Virginia, remote consultations across the Middle East, and QABA-approved coursework (ABAT®, QASP-S®, QBA®).',
     canonical: `${SITE}/`,
-    altAr: 'ar/index.html',
-    hreflang: [
-      { lang: 'en', href: `${SITE}/` },
-      { lang: 'ar', href: `${SITE}/ar/` },
-      { lang: 'x-default', href: `${SITE}/` }
-    ],
     schema: localBusinessSchema,
     sitemap: { loc: `${SITE}/`, changefreq: 'weekly', priority: '1.0' }
   },
   {
     src: 'src/pages/about.raw.html',
     out: 'about.html',
-    lang: 'en',
-    dir: 'ltr',
     nav: 'about',
     title: 'About Lifebuoy ABA LLC — Our Mission, Values & Founder',
     description: 'Learn about Lifebuoy ABA LLC, founded by BCBA Nada Saleh, delivering compassionate, evidence-based ABA therapy in Virginia and serving families across the Middle East.',
     canonical: `${SITE}/about.html`,
-    altAr: 'ar/index.html',
     schema: localBusinessSchema,
     sitemap: { loc: `${SITE}/about.html`, changefreq: 'monthly', priority: '0.8' }
   },
   {
     src: 'src/pages/services.raw.html',
     out: 'services.html',
-    lang: 'en',
-    dir: 'ltr',
     nav: 'services',
     title: 'ABA Therapy Services — In-Home, Center-Based & School Consultation | Lifebuoy ABA LLC',
     description: 'Explore evidence-based ABA services from Lifebuoy ABA LLC: in-home therapy, center-based care, school consultation, parent training, social skills groups, and assessments.',
     canonical: `${SITE}/services.html`,
-    altAr: 'ar/index.html',
     schema: localBusinessSchema,
     sitemap: { loc: `${SITE}/services.html`, changefreq: 'monthly', priority: '0.8' }
   },
   {
     src: 'src/pages/qba-courses.raw.html',
     out: 'qba-courses.html',
-    lang: 'en',
-    dir: 'ltr',
     nav: 'qba',
     title: 'QABA-Approved Courses (ABAT®, QASP-S®, QBA®) | Lifebuoy ABA LLC',
     description: 'Enroll in QABA-approved preparatory coursework for ABAT® (40 hrs), QASP-S® (188 hrs), and QBA® (270 hrs) with bilingual interactive eBook, video modules, and mastery quizzes.',
     canonical: `${SITE}/qba-courses.html`,
-    altAr: 'ar/qba-courses.html',
-    hreflang: [
-      { lang: 'en', href: `${SITE}/qba-courses.html` },
-      { lang: 'ar', href: `${SITE}/ar/qba-courses.html` },
-      { lang: 'x-default', href: `${SITE}/qba-courses.html` }
-    ],
     schema: qabaCoursesSchema,
     sitemap: { loc: `${SITE}/qba-courses.html`, changefreq: 'weekly', priority: '0.9' }
   },
   {
     src: 'src/pages/contact.raw.html',
     out: 'contact.html',
-    lang: 'en',
-    dir: 'ltr',
     nav: 'contact',
     title: 'Contact Lifebuoy ABA LLC — Request a Free Consultation or Course Enrollment',
     description: 'Schedule a free ABA therapy consultation or inquire about ABAT®, QASP-S®, and QBA® coursework enrollment. Serving Virginia and the Middle East.',
     canonical: `${SITE}/contact.html`,
-    altAr: 'ar/index.html',
     schema: localBusinessSchema,
     sitemap: { loc: `${SITE}/contact.html`, changefreq: 'monthly', priority: '0.9' }
   },
   {
     src: 'src/pages/privacy.html',
     out: 'privacy.html',
-    lang: 'en',
-    dir: 'ltr',
     nav: '',
     title: 'Privacy Policy | Lifebuoy ABA LLC',
     description: 'How Lifebuoy ABA LLC collects, uses, and safeguards website inquiry information and protects visitor privacy.',
     canonical: `${SITE}/privacy.html`,
-    altAr: 'ar/index.html',
     sitemap: { loc: `${SITE}/privacy.html`, changefreq: 'yearly', priority: '0.3' }
   },
   {
     src: 'src/pages/terms.html',
     out: 'terms.html',
-    lang: 'en',
-    dir: 'ltr',
     nav: '',
     title: 'Terms of Service | Lifebuoy ABA LLC',
     description: 'Terms of use for Lifebuoy ABA LLC websites, QABA-approved preparatory coursework, and intellectual property notices.',
     canonical: `${SITE}/terms.html`,
-    altAr: 'ar/index.html',
     sitemap: { loc: `${SITE}/terms.html`, changefreq: 'yearly', priority: '0.3' }
   },
   {
     src: 'src/pages/hipaa.html',
     out: 'hipaa.html',
-    lang: 'en',
-    dir: 'ltr',
     nav: '',
     title: 'HIPAA Privacy & Electronic Communication Notice | Lifebuoy ABA LLC',
     description: 'Notice on how Lifebuoy ABA LLC approaches HIPAA compliance and guidance for families regarding electronic inquiries.',
     canonical: `${SITE}/hipaa.html`,
-    altAr: 'ar/index.html',
     sitemap: { loc: `${SITE}/hipaa.html`, changefreq: 'yearly', priority: '0.3' }
   },
   {
     src: 'src/pages/refund-policy.html',
     out: 'refund-policy.html',
-    lang: 'en',
-    dir: 'ltr',
     nav: '',
     title: 'Refund, Cancellation, Grading & Appeals Policy | Lifebuoy ABA LLC',
     description: 'Clear coursework refund, cancellation, 80% mastery grading policy, certificate issuance timeline, and formal appeals process for QABA-approved courses.',
     canonical: `${SITE}/refund-policy.html`,
-    altAr: 'ar/qba-courses.html',
     sitemap: { loc: `${SITE}/refund-policy.html`, changefreq: 'yearly', priority: '0.4' }
   },
   {
     src: 'src/pages/404.html',
     out: '404.html',
-    lang: 'en',
-    dir: 'ltr',
     nav: '',
     noindex: true,
     title: 'Page Not Found | Lifebuoy ABA LLC',
-    description: 'The requested page could not be found. Return to Lifebuoy ABA LLC home, QABA courses, or contact us.',
-    altAr: 'ar/index.html'
-  },
-  {
-    src: 'src/pages/ar/index.html',
-    out: 'ar/index.html',
-    lang: 'ar',
-    dir: 'rtl',
-    nav: 'home',
-    title: 'Lifebuoy ABA LLC — علاج تحليل السلوك التطبيقي ودورات QABA المعتمدة',
-    description: 'خدمات تحليل السلوك التطبيقي (ABA) المبنية على الأدلة، استشارات عن بُعد للشرق الأوسط، وبرامج تدريب QABA المعتمدة (ABAT® و QASP-S® و QBA®) باللغتين العربية والإنجليزية.',
-    canonical: `${SITE}/ar/`,
-    altEn: '../index.html',
-    hreflang: [
-      { lang: 'en', href: `${SITE}/` },
-      { lang: 'ar', href: `${SITE}/ar/` },
-      { lang: 'x-default', href: `${SITE}/` }
-    ],
-    schema: localBusinessSchema,
-    sitemap: { loc: `${SITE}/ar/`, changefreq: 'weekly', priority: '0.9' }
-  },
-  {
-    src: 'src/pages/ar/qba-courses.html',
-    out: 'ar/qba-courses.html',
-    lang: 'ar',
-    dir: 'rtl',
-    nav: 'qba',
-    title: 'دورات QABA المعتمدة (ABAT® و QASP-S® و QBA®) | Lifebuoy ABA LLC',
-    description: 'انضم إلى برامج QABA المعتمدة مع Lifebuoy ABA LLC: برنامج ABAT® التفاعلي (40 ساعة، 13 وحدة فيديو، كتاب إلكتروني ثنائي اللغة، كروت ذكية، واختبارات إتقان 80%).',
-    canonical: `${SITE}/ar/qba-courses.html`,
-    altEn: '../qba-courses.html',
-    hreflang: [
-      { lang: 'en', href: `${SITE}/qba-courses.html` },
-      { lang: 'ar', href: `${SITE}/ar/qba-courses.html` },
-      { lang: 'x-default', href: `${SITE}/qba-courses.html` }
-    ],
-    schema: qabaCoursesSchema,
-    sitemap: { loc: `${SITE}/ar/qba-courses.html`, changefreq: 'weekly', priority: '0.9' }
+    description: 'The requested page could not be found. Return to Lifebuoy ABA LLC home, QABA courses, or contact us.'
   }
 ];
 
@@ -277,23 +201,17 @@ function escAttr(s) {
 }
 
 function renderHeader(page, headerTpl) {
-  let h = headerTpl
+  return headerTpl
     .replace('{{NAV_HOME}}', page.nav === 'home' ? NAV_ACTIVE : NAV_IDLE)
     .replace('{{NAV_SERVICES}}', page.nav === 'services' ? NAV_ACTIVE : NAV_IDLE)
     .replace('{{NAV_QBA}}', page.nav === 'qba' ? NAV_ACTIVE : NAV_IDLE)
     .replace('{{NAV_ABOUT}}', page.nav === 'about' ? NAV_ACTIVE : NAV_IDLE)
-    .replace('{{NAV_CONTACT}}', page.nav === 'contact' ? NAV_ACTIVE : NAV_IDLE)
-    .replace('{{ALT_AR_URL}}', page.altAr || 'ar/index.html')
-    .replace('{{ALT_EN_URL}}', page.altEn || '../index.html');
-  return h;
+    .replace('{{NAV_CONTACT}}', page.nav === 'contact' ? NAV_ACTIVE : NAV_IDLE);
 }
 
 function renderPage(page, partials) {
-  const isAr = page.lang === 'ar';
-  const prefix = isAr ? '../' : '';
   const bodyContent = fs.readFileSync(path.join(ROOT, page.src), 'utf8').trim();
-  const header = renderHeader(page, isAr ? partials.headerAr : partials.headerEn);
-  const footer = isAr ? partials.footerAr : partials.footerEn;
+  const header = renderHeader(page, partials.headerEn);
 
   const headLines = [
     '<meta charset="utf-8">',
@@ -308,16 +226,10 @@ function renderPage(page, partials) {
     headLines.push(`<link rel="canonical" href="${escAttr(page.canonical)}">`);
   }
 
-  if (Array.isArray(page.hreflang)) {
-    for (const alt of page.hreflang) {
-      headLines.push(`<link rel="alternate" hreflang="${alt.lang}" href="${escAttr(alt.href)}">`);
-    }
-  }
-
   headLines.push(
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="Lifebuoy ABA LLC">',
-    `<meta property="og:locale" content="${isAr ? 'ar_AR' : 'en_US'}">`,
+    '<meta property="og:locale" content="en_US">',
     `<meta property="og:title" content="${escAttr(page.title)}">`,
     `<meta property="og:description" content="${escAttr(page.description)}">`
   );
@@ -332,11 +244,11 @@ function renderPage(page, partials) {
     `<meta name="twitter:title" content="${escAttr(page.title)}">`,
     `<meta name="twitter:description" content="${escAttr(page.description)}">`,
     `<meta name="twitter:image" content="${OG_IMAGE}">`,
-    `<link rel="icon" href="${prefix}assets/favicon.ico" sizes="any">`,
-    `<link rel="icon" type="image/png" href="${prefix}assets/favicon.png">`,
-    `<link rel="apple-touch-icon" href="${prefix}assets/LOGO.jpg">`,
-    `<link rel="stylesheet" href="${prefix}assets/style.css?${ASSET_VER}">`,
-    `<link rel="stylesheet" href="${prefix}assets/brand.css?${ASSET_VER}">`
+    '<link rel="icon" href="assets/favicon.ico" sizes="any">',
+    '<link rel="icon" type="image/png" href="assets/favicon.png">',
+    '<link rel="apple-touch-icon" href="assets/LOGO.jpg">',
+    `<link rel="stylesheet" href="assets/style.css?${ASSET_VER}">`,
+    `<link rel="stylesheet" href="assets/brand.css?${ASSET_VER}">`
   );
 
   if (page.schema) {
@@ -344,7 +256,7 @@ function renderPage(page, partials) {
   }
 
   return `<!DOCTYPE html>
-<html lang="${page.lang}" dir="${page.dir}">
+<html lang="en" dir="ltr">
 <head>
 ${headLines.join('\n')}
 </head>
@@ -354,9 +266,9 @@ ${header}
 <main class="flex-grow">
 ${bodyContent}
 </main>
-${footer}
+${partials.footerEn}
 </div>
-<script src="${prefix}assets/app.js?${ASSET_VER}" defer></script>
+<script src="assets/app.js?${ASSET_VER}" defer></script>
 </body>
 </html>
 `;
@@ -365,9 +277,7 @@ ${footer}
 function build() {
   const partials = {
     headerEn: fs.readFileSync(path.join(SRC, 'partials', 'header-en.html'), 'utf8'),
-    footerEn: fs.readFileSync(path.join(SRC, 'partials', 'footer-en.html'), 'utf8'),
-    headerAr: fs.readFileSync(path.join(SRC, 'partials', 'header-ar.html'), 'utf8'),
-    footerAr: fs.readFileSync(path.join(SRC, 'partials', 'footer-ar.html'), 'utf8')
+    footerEn: fs.readFileSync(path.join(SRC, 'partials', 'footer-en.html'), 'utf8')
   };
 
   const sitemapEntries = [];
@@ -375,7 +285,6 @@ function build() {
   for (const page of pages) {
     const html = renderPage(page, partials);
     const outPath = path.join(ROOT, page.out);
-    fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, html, 'utf8');
     console.log(`Built ${page.out} (${Buffer.byteLength(html, 'utf8')} bytes)`);
     if (page.sitemap) sitemapEntries.push(page.sitemap);

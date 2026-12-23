@@ -28,8 +28,7 @@ Upload the following runtime files & folders (do **NOT** upload `.git/`, `src/`,
 - `.htaccess`
 - `index.html`, `about.html`, `services.html`, `qba-courses.html`, `contact.html`
 - `privacy.html`, `terms.html`, `hipaa.html`, `refund-policy.html`, `404.html`
-- `ar/` (`ar/index.html`, `ar/qba-courses.html`)
-- `assets/` (`style.css`, `brand.css`, `app.js`, `favicon.ico`, `favicon.png`, `fonts/`, all `*.jpg` and `*.webp`)
+- `assets/` (`style.css`, `brand.css`, `app.js`, `favicon.ico`, `favicon.png`, all `*.jpg` and `*.webp`)
 - `contact.php`
 - `sitemap.xml`, `robots.txt`
 
@@ -57,7 +56,6 @@ Upload the following runtime files & folders (do **NOT** upload `.git/`, `src/`,
    - `https://lifebuoyaba.com/QBA-Courses` → `301` to `https://lifebuoyaba.com/qba-courses.html`
    - `https://lifebuoyaba.com/nonexistent-check` → `404` showing branded `404.html`
    - `https://lifebuoyaba.com/contact-config.php` → `403`
-   - `https://lifebuoyaba.com/ar/` and `/ar/qba-courses.html` → `200` with Cairo font & RTL layout
    - Submit one real test message on `https://lifebuoyaba.com/contact.html?service=qaba-abat` and confirm receipt in `info@lifebuoyaba.com`.
    - Confirm `https://lifebuoyaba.com/assets/app.js` contains `learn.lifebuoyaba.com` and `contact.php` (no `elewa.tech`).
 

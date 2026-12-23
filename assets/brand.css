@@ -53,40 +53,6 @@
   --lb-shadow-lg:   0 18px 40px rgba(18, 41, 79, 0.16);
 }
 
-/* ---- Self-hosted Cairo Font (SIL OFL — shared with Lifebuoy-Academy) ---- */
-@font-face {
-  font-family: 'Cairo';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('fonts/Cairo-arabic.woff2') format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1,
-                 U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41,
-                 U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+1EE00-1EEFF;
-}
-
-@font-face {
-  font-family: 'Cairo';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('fonts/Cairo-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC,
-                 U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
-}
-
-html[dir="rtl"],
-html[dir="rtl"] body,
-.font-cairo {
-  font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
-}
-
-html[dir="rtl"] body {
-  background-color: var(--lb-white);
-  color: var(--lb-ink);
-  line-height: 1.7;
-}
-
 /* ---- Harmonize legacy Base44 arbitrary Tailwind color utilities ---- */
 .bg-\[\#1E3A5F\] { background-color: var(--lb-navy) !important; }
 .bg-\[\#1E3A5F\]\/10 { background-color: var(--lb-navy-10) !important; }
@@ -161,28 +127,6 @@ html[dir="rtl"] body {
 }
 .to-\[\#FF6B4A\]\/20 {
   --tw-gradient-to: var(--lb-red-20) var(--tw-gradient-to-position) !important;
-}
-
-/* ---- Language Switcher Pill ---- */
-.lb-lang-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.42rem 0.85rem;
-  border-radius: 9999px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--lb-navy);
-  background-color: var(--lb-mist);
-  border: 1px solid var(--lb-border);
-  text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  white-space: nowrap;
-}
-
-.lb-lang-switch:hover {
-  background-color: var(--lb-navy-10);
-  border-color: var(--lb-navy);
 }
 
 /* ---- Platform Button Accent (consistent with Moodle CTA) ---- */
@@ -419,12 +363,6 @@ html[dir="rtl"] body {
   list-style: decimal;
 }
 
-html[dir="rtl"] .lb-prose ul,
-html[dir="rtl"] .lb-prose ol {
-  padding-left: 0;
-  padding-right: 1.5rem;
-}
-
 .lb-prose a {
   color: var(--lb-navy);
   text-decoration: underline;
@@ -445,26 +383,10 @@ html[dir="rtl"] .lb-prose ol {
   text-align: left;
 }
 
-html[dir="rtl"] .lb-prose th,
-html[dir="rtl"] .lb-prose td {
-  text-align: right;
-}
-
 .lb-prose th {
   background-color: var(--lb-mist);
   color: var(--lb-navy);
   font-weight: 700;
-}
-
-/* ---- Clean header/footer RTL spacing adjustments ---- */
-html[dir="rtl"] .border-l {
-  border-left: 0;
-  border-right: 1px solid #e5e7eb;
-}
-
-html[dir="rtl"] .pl-3 {
-  padding-left: 0;
-  padding-right: 0.75rem;
 }
 
 /* ---- Prevent aspect distortion when width/height attrs exist ---- */

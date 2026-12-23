@@ -1,4 +1,6 @@
 // Comprehensive static & quality verifier for Lifebuoy ABA LLC.
+// Enforces valid HTML, SEO tags, asset refs, form controls, zero forbidden domains,
+// and ensures every CSS utility class exists in assets/style.css or assets/brand.css.
 // Usage: node verify.js
 'use strict';
 
@@ -16,9 +18,7 @@ const htmlFiles = [
   'terms.html',
   'hipaa.html',
   'refund-policy.html',
-  '404.html',
-  'ar/index.html',
-  'ar/qba-courses.html'
+  '404.html'
 ];
 const codeAndMetaFiles = [
   'assets/app.js',
@@ -36,6 +36,15 @@ const forbiddenPatterns = [
   { name: 'runtime base44 dependency', re: /base44\.app/i },
   { name: 'Supabase URL', re: /supabase\.co/i }
 ];
+
+const combinedCss =
+  fs.readFileSync(path.join(root, 'assets/style.css'), 'utf8') +
+  '\n' +
+  fs.readFileSync(path.join(root, 'assets/brand.css'), 'utf8');
+
+function cssEscape(cls) {
+  return cls.replace(/([!"#$%&'()*+,./:;<=>?@[\\\]^`{|}~])/g, '\\$1');
+}
 
 let errors = 0;
 function fail(file, msg) {
@@ -68,6 +77,11 @@ for (const f of htmlFiles) {
     if (fp.re.test(s)) fail(f, `Contains forbidden ${fp.name}`);
   }
 
+  // Ensure no leftover Arabic link/directory references
+  if (/href="ar\/|ar\/index\.html|ar\/qba-courses\.html/i.test(s)) {
+    fail(f, 'Contains leftover link to removed Arabic version');
+  }
+
   // Dead href="#"
   const hashLinks = s.match(/href="#"/g) || [];
   if (hashLinks.length) fail(f, `Found ${hashLinks.length} dead href="#" link(s)`);
@@ -90,6 +104,20 @@ for (const f of htmlFiles) {
   }
   if (!/<meta name="twitter:card"/i.test(s)) {
     fail(f, 'Missing twitter:card meta tag');
+  }
+
+  // CSS class existence check against pre-compiled style.css + brand.css
+  const missingClasses = new Set();
+  for (const m of s.matchAll(/class="([^"]+)"/g)) {
+    for (const cls of m[1].trim().split(/\s+/)) {
+      if (!cls || cls === 'group' || cls === 'peer' || cls.startsWith('lucide') || cls.startsWith('group/')) continue;
+      if (!combinedCss.includes('.' + cssEscape(cls))) {
+        missingClasses.add(cls);
+      }
+    }
+  }
+  if (missingClasses.size) {
+    fail(f, `Missing CSS class(es) not in style.css/brand.css: ${[...missingClasses].sort().join(', ')}`);
   }
 
   // Image attributes & local refs

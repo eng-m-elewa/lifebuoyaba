@@ -1,6 +1,6 @@
 # Lifebuoy ABA LLC — Marketing Website
 
-Static bilingual (EN + AR) marketing website for **Lifebuoy ABA LLC**, integrated with the Moodle 5.3.1 learning platform at [`https://learn.lifebuoyaba.com/`](https://learn.lifebuoyaba.com/).
+Static English marketing website for **Lifebuoy ABA LLC**, integrated with the Moodle 5.3.1 learning platform at [`https://learn.lifebuoyaba.com/`](https://learn.lifebuoyaba.com/).
 
 Zero npm dependencies — built with plain Node.js built-ins and pure PHP 8+ for the contact handler.
 
@@ -11,17 +11,16 @@ Zero npm dependencies — built with plain Node.js built-ins and pure PHP 8+ for
 ```text
 lifebuoyaba/
 ├── src/
-│   ├── partials/              ← Shared EN & AR headers/footers (single source of truth)
-│   └── pages/                 ← Page bodies (EN + legal + 404 + ar/)
+│   ├── partials/              ← Shared header/footer (single source of truth)
+│   └── pages/                 ← Page bodies (main + legal + 404)
 ├── assets/
 │   ├── style.css              ← Original Tailwind bundle
-│   ├── brand.css              ← Unified brand tokens (mirrors Lifebuoy-Academy _tokens.scss) + Cairo RTL
-│   ├── app.js                 ← Bilingual mobile nav, ?service= prefill, fetch('contact.php')
-│   ├── fonts/                 ← Self-hosted Cairo WOFF2 (SIL OFL)
+│   ├── brand.css              ← Unified brand tokens (mirrors Lifebuoy-Academy _tokens.scss)
+│   ├── app.js                 ← Mobile nav, ?service= prefill, fetch('contact.php')
 │   ├── favicon.ico / .png     ← Official lightweight favicons
 │   └── *.jpg / *.webp         ← Original JPEGs + WebP counterparts (45.5% smaller)
 ├── tools/
-│   ├── build.js               ← Generates all 12 HTML pages, sitemap.xml, robots.txt
+│   ├── build.js               ← Generates all 10 HTML pages, sitemap.xml, robots.txt
 │   ├── optimize-images.php    ← Generates WebP images via PHP GD
 │   └── local-server.ps1       ← Start/stop/status helper (port 4174)
 ├── docs/
@@ -37,9 +36,8 @@ lifebuoyaba/
 
 ## Generated Pages
 
-- **English:** `index.html`, `about.html`, `services.html`, `qba-courses.html`, `contact.html`
+- **Main Pages:** `index.html`, `about.html`, `services.html`, `qba-courses.html`, `contact.html`
 - **Legal & Compliance:** `privacy.html`, `terms.html`, `hipaa.html`, `refund-policy.html`, `404.html`
-- **Arabic (RTL):** `ar/index.html`, `ar/qba-courses.html`
 
 ## Common Commands
 

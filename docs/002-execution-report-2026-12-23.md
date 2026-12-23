@@ -108,3 +108,14 @@
    - Official coursework tuition prices (ABAT®, QASP-S®, QBA®) and QABA Provider Number once issued.
    - Sign-off on legacy marketing claims imported from Base44 (`500+ Families`, `15+ Years`, `50+ Therapists`, `4.9 Google Rating`, and testimonial attributions).
    - Commit & push both repositories after final review.
+
+---
+
+## 5. Follow-up Update (`2026-12-23`) — Removed Arabic Version & Fixed Header/Utility CSS Classes
+
+Per owner feedback after visual review:
+- **Removed Arabic version completely:** Deleted `ar/`, `src/pages/ar/`, `src/partials/header-ar.html`, `src/partials/footer-ar.html`, and `assets/fonts/` (`Cairo-*.woff2`); removed Arabic switcher/links from header, footer, `assets/app.js`, `tools/build.js`, `serve.js`, and RTL/Cairo rules from `assets/brand.css`.
+- **Fixed squished header buttons & missing Tailwind utility classes:** The pre-compiled `assets/style.css` bundle did not include `ml-2`, `ml-3`, `px-5`, `text-gray-200`, `lg:p-10`, `space-y-2.5`, or `my-6`, causing `Get Started` and `Platform` to lose horizontal padding and spacing. Replaced them with compiled classes (`ml-4`, `px-6`, `text-gray-300`, `lg:p-12`, `space-y-3`, `mb-6`) and bumped cache-busting query string to `?v=4`.
+- **Hardened `verify.js`:** Added an automatic CSS utility class check verifying every class used in all `10` HTML files exists in `assets/style.css` or `assets/brand.css`, and asserting zero leftover links to `ar/`.
+- **Navigation label updates:** Renamed `QBA Courses` → `Training Courses` (header, footer Quick Links, and mobile nav; kept `qba-courses.html` URL unchanged) and renamed the LMS button `Platform` → `Courses` (header and mobile nav).
+- **Re-verification:** `node tools/build.js` (`10` HTML pages + `sitemap.xml` with `9` URLs) → `node verify.js` (**`ALL CHECKS PASSED`**) → local HTTP E2E (**`0` failures**, `200` on all 10 pages + assets, `404` on `/ar/*` and unknown paths).
