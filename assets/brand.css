@@ -1,0 +1,489 @@
+/* ==========================================================================
+   Lifebuoy ABA LLC — Unified Brand Tokens & Enhancements
+   Mirrors D:\_Org\_Developer\Lifebuoy-Academy\theme\lifebuoy\scss\lifebuoy\_tokens.scss
+   Switch Direction A <-> B here in one place to rebrand the entire site.
+   ========================================================================== */
+
+:root {
+  /* ---- Direction A (ACTIVE — Bold / QABA, matches official logo) ---- */
+  --lb-navy:        #1B3B6F;
+  --lb-navy-deep:   #12294F;
+  --lb-gold:        #F2B84B;
+  --lb-gold-dark:   #D99B26;
+  --lb-red:         #E8503A;
+  --lb-red-hover:   #D1402B;
+  --lb-green:       #4EAE7D;
+  --lb-green-dark:  #2F7D56;
+  --lb-sky:         #8FC3E8;
+  --lb-mist:        #F3F7FD;
+  --lb-white:       #FFFFFF;
+  --lb-ink:         #1F2D3A;
+  --lb-ink-muted:   #526377;
+
+  /* ---- Direction B (ALTERNATE — Calm Clinic, uncomment to switch) ----
+  --lb-navy:        #0B4F5C;
+  --lb-navy-deep:   #073842;
+  --lb-gold:        #F2B84B;
+  --lb-gold-dark:   #D99B26;
+  --lb-red:         #E06C5A;
+  --lb-red-hover:   #C85645;
+  --lb-green:       #1B9AAA;
+  --lb-green-dark:  #147682;
+  --lb-sky:         #B8E0DC;
+  --lb-mist:        #F2F8F7;
+  --lb-white:       #FFFFFF;
+  --lb-ink:         #1F2D3A;
+  --lb-ink-muted:   #516472;
+  --------------------------------------------------------------------- */
+
+  /* Derived translucent tints */
+  --lb-navy-10:     rgba(27, 59, 111, 0.10);
+  --lb-navy-15:     rgba(27, 59, 111, 0.15);
+  --lb-navy-60:     rgba(27, 59, 111, 0.60);
+  --lb-green-05:    rgba(78, 174, 125, 0.05);
+  --lb-green-10:    rgba(78, 174, 125, 0.12);
+  --lb-green-20:    rgba(78, 174, 125, 0.22);
+  --lb-red-10:      rgba(232, 80, 58, 0.10);
+  --lb-red-15:      rgba(232, 80, 58, 0.15);
+  --lb-red-20:      rgba(232, 80, 58, 0.22);
+  --lb-gold-15:     rgba(242, 184, 75, 0.18);
+  --lb-gold-25:     rgba(242, 184, 75, 0.28);
+  --lb-border:      rgba(27, 59, 111, 0.12);
+  --lb-shadow-card: 0 4px 18px rgba(27, 59, 111, 0.08);
+  --lb-shadow-lg:   0 18px 40px rgba(18, 41, 79, 0.16);
+}
+
+/* ---- Self-hosted Cairo Font (SIL OFL — shared with Lifebuoy-Academy) ---- */
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('fonts/Cairo-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1,
+                 U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41,
+                 U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+1EE00-1EEFF;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('fonts/Cairo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC,
+                 U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+html[dir="rtl"],
+html[dir="rtl"] body,
+.font-cairo {
+  font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+html[dir="rtl"] body {
+  background-color: var(--lb-white);
+  color: var(--lb-ink);
+  line-height: 1.7;
+}
+
+/* ---- Harmonize legacy Base44 arbitrary Tailwind color utilities ---- */
+.bg-\[\#1E3A5F\] { background-color: var(--lb-navy) !important; }
+.bg-\[\#1E3A5F\]\/10 { background-color: var(--lb-navy-10) !important; }
+.bg-\[\#2A4A6F\] { background-color: var(--lb-navy-deep) !important; }
+
+.text-\[\#1E3A5F\] { color: var(--lb-navy) !important; }
+.hover\:text-\[\#1E3A5F\]:hover { color: var(--lb-navy) !important; }
+.hover\:bg-\[\#2A4A6F\]:hover { background-color: var(--lb-navy-deep) !important; }
+
+.bg-\[\#4ECDC4\] { background-color: var(--lb-green) !important; }
+.bg-\[\#4ECDC4\]\/10 { background-color: var(--lb-green-10) !important; }
+.bg-\[\#4ECDC4\]\/20 { background-color: var(--lb-green-20) !important; }
+.text-\[\#4ECDC4\] { color: var(--lb-green) !important; }
+.hover\:text-\[\#4ECDC4\]:hover { color: var(--lb-gold) !important; }
+.hover\:bg-\[\#4ECDC4\]:hover { background-color: var(--lb-green) !important; }
+.text-\[\#2A8A84\] { color: var(--lb-green-dark) !important; }
+
+.bg-\[\#FF6B4A\]\/10 { background-color: var(--lb-red-10) !important; }
+.bg-\[\#FF6B4A\]\/15 { background-color: var(--lb-red-15) !important; }
+.bg-\[\#FF6B4A\]\/20 { background-color: var(--lb-red-20) !important; }
+.text-\[\#FF6B4A\] { color: var(--lb-red) !important; }
+.text-\[\#C8541F\] { color: var(--lb-red-hover) !important; }
+
+.fill-\[\#FFD93D\] { fill: var(--lb-gold) !important; }
+.text-\[\#FFD93D\] { color: var(--lb-gold) !important; }
+
+.border-\[\#4ECDC4\]:focus { border-color: var(--lb-green) !important; }
+.focus\:border-\[\#4ECDC4\]:focus { border-color: var(--lb-navy) !important; }
+.focus\:ring-\[\#4ECDC4\]:focus { --tw-ring-color: var(--lb-navy-15) !important; }
+
+/* Unified gradients */
+.from-\[\#1E3A5F\] {
+  --tw-gradient-from: var(--lb-navy) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(27, 59, 111, 0) var(--tw-gradient-to-position) !important;
+}
+.via-\[\#2A4A6F\] {
+  --tw-gradient-via: var(--lb-navy-deep) var(--tw-gradient-via-position) !important;
+}
+.to-\[\#1E3A5F\] {
+  --tw-gradient-to: var(--lb-navy) var(--tw-gradient-to-position) !important;
+}
+.to-\[\#2A4A6F\] {
+  --tw-gradient-to: var(--lb-navy-deep) var(--tw-gradient-to-position) !important;
+}
+.from-\[\#1E3A5F\]\/60 {
+  --tw-gradient-from: var(--lb-navy-60) var(--tw-gradient-from-position) !important;
+}
+
+.from-\[\#FF6B4A\] {
+  --tw-gradient-from: var(--lb-red) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(232, 80, 58, 0) var(--tw-gradient-to-position) !important;
+}
+.to-\[\#FF8F6A\] {
+  --tw-gradient-to: var(--lb-gold-dark) var(--tw-gradient-to-position) !important;
+}
+
+.from-\[\#4ECDC4\] {
+  --tw-gradient-from: var(--lb-green) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(78, 174, 125, 0) var(--tw-gradient-to-position) !important;
+}
+.to-\[\#45B7AA\] {
+  --tw-gradient-to: var(--lb-green-dark) var(--tw-gradient-to-position) !important;
+}
+.to-\[\#6EE7DE\] {
+  --tw-gradient-to: var(--lb-sky) var(--tw-gradient-to-position) !important;
+}
+.from-\[\#4ECDC4\]\/20 {
+  --tw-gradient-from: var(--lb-green-20) var(--tw-gradient-from-position) !important;
+}
+.from-\[\#4ECDC4\]\/5 {
+  --tw-gradient-from: var(--lb-green-05) var(--tw-gradient-from-position) !important;
+}
+.to-\[\#FF6B4A\]\/20 {
+  --tw-gradient-to: var(--lb-red-20) var(--tw-gradient-to-position) !important;
+}
+
+/* ---- Language Switcher Pill ---- */
+.lb-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--lb-navy);
+  background-color: var(--lb-mist);
+  border: 1px solid var(--lb-border);
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.lb-lang-switch:hover {
+  background-color: var(--lb-navy-10);
+  border-color: var(--lb-navy);
+}
+
+/* ---- Platform Button Accent (consistent with Moodle CTA) ---- */
+.lb-platform-btn {
+  background-color: var(--lb-navy);
+  color: var(--lb-white);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.lb-platform-btn:hover {
+  background-color: var(--lb-navy-deep);
+}
+
+/* ---- Accessible native select control on contact page ---- */
+.lb-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 3rem;
+  padding: 0.5rem 2.5rem 0.5rem 0.875rem;
+  border-radius: 0.375rem;
+  border: 1px solid #e5e7eb;
+  background-color: var(--lb-white);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23526377' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  color: var(--lb-ink);
+  font-size: 0.9375rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lb-select:focus {
+  outline: none;
+  border-color: var(--lb-navy);
+  box-shadow: 0 0 0 3px var(--lb-navy-15);
+}
+
+/* ---- Honeypot (hidden from humans, traps naive bots) ---- */
+.lb-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ---- Form Feedback Banner & HIPAA Notice ---- */
+.lb-alert {
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  border: 1px solid transparent;
+}
+
+.lb-alert--error {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.lb-alert--info {
+  background-color: var(--lb-mist);
+  border-color: var(--lb-border);
+  color: var(--lb-ink-muted);
+}
+
+.lb-alert--success {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.lb-alert a {
+  color: var(--lb-navy);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* ---- QABA Enrollment Funnel & Course Badges ---- */
+.lb-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.22);
+  color: var(--lb-white);
+  margin-bottom: 0.75rem;
+}
+
+.lb-live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--lb-gold);
+}
+
+.lb-course-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.lb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.lb-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--lb-shadow-card);
+}
+
+.lb-btn--primary {
+  background-color: var(--lb-navy);
+  color: var(--lb-white);
+}
+.lb-btn--primary:hover {
+  background-color: var(--lb-navy-deep);
+}
+
+.lb-btn--accent {
+  background: linear-gradient(90deg, var(--lb-red), var(--lb-gold-dark));
+  color: var(--lb-white);
+}
+
+.lb-btn--gold {
+  background-color: var(--lb-gold);
+  color: var(--lb-ink);
+}
+.lb-btn--gold:hover {
+  background-color: var(--lb-gold-dark);
+  color: var(--lb-white);
+}
+
+.lb-btn--outline {
+  background-color: transparent;
+  border: 1.5px solid var(--lb-navy);
+  color: var(--lb-navy);
+}
+.lb-btn--outline:hover {
+  background-color: var(--lb-navy-10);
+}
+
+.lb-funnel-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .lb-funnel-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lb-funnel-card {
+  background: var(--lb-white);
+  border: 1px solid var(--lb-border);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  box-shadow: var(--lb-shadow-card);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.lb-funnel-num {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background-color: var(--lb-navy);
+  color: var(--lb-white);
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+/* ---- Legal / Policy Prose Pages ---- */
+.lb-prose {
+  max-width: 52rem;
+  margin: 0 auto;
+  color: var(--lb-ink);
+  line-height: 1.75;
+}
+
+.lb-prose h2 {
+  color: var(--lb-navy);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.lb-prose h3 {
+  color: var(--lb-navy);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.lb-prose p,
+.lb-prose li {
+  color: var(--lb-ink-muted);
+  margin-bottom: 0.75rem;
+}
+
+.lb-prose ul,
+.lb-prose ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+  list-style: disc;
+}
+
+.lb-prose ol {
+  list-style: decimal;
+}
+
+html[dir="rtl"] .lb-prose ul,
+html[dir="rtl"] .lb-prose ol {
+  padding-left: 0;
+  padding-right: 1.5rem;
+}
+
+.lb-prose a {
+  color: var(--lb-navy);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.lb-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9375rem;
+}
+
+.lb-prose th,
+.lb-prose td {
+  border: 1px solid var(--lb-border);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
+
+html[dir="rtl"] .lb-prose th,
+html[dir="rtl"] .lb-prose td {
+  text-align: right;
+}
+
+.lb-prose th {
+  background-color: var(--lb-mist);
+  color: var(--lb-navy);
+  font-weight: 700;
+}
+
+/* ---- Clean header/footer RTL spacing adjustments ---- */
+html[dir="rtl"] .border-l {
+  border-left: 0;
+  border-right: 1px solid #e5e7eb;
+}
+
+html[dir="rtl"] .pl-3 {
+  padding-left: 0;
+  padding-right: 0.75rem;
+}
+
+/* ---- Prevent aspect distortion when width/height attrs exist ---- */
+img {
+  max-width: 100%;
+}
+
+/* Ensure Lucide icons inside rounded buttons stay crisp */
+svg.lucide {
+  flex-shrink: 0;
+}
+
+/* Focus-visible polish for accessibility */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--lb-gold-dark);
+  outline-offset: 2px;
+}

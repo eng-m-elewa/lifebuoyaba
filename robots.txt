@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /src/
+Disallow: /tools/
+Disallow: /docs/
 
-Sitemap: https://lifebuoyaba.example/sitemap.xml
+Sitemap: https://lifebuoyaba.com/sitemap.xml

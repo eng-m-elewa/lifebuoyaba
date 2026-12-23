@@ -1,36 +1,64 @@
-# Lifebuoy ABA — static site
+# Lifebuoy ABA LLC — Marketing Website
 
-A static clone of the Base44 app at `https://lifebuoy-aba-main.base44.app/`.
+Static bilingual (EN + AR) marketing website for **Lifebuoy ABA LLC**, integrated with the Moodle 5.3.1 learning platform at [`https://learn.lifebuoyaba.com/`](https://learn.lifebuoyaba.com/).
 
-Built from the rendered DOM (React) of the five pages, with the original CSS bundle and
-all images downloaded locally — the site has **no dependency on Base44** at runtime.
+Zero npm dependencies — built with plain Node.js built-ins and pure PHP 8+ for the contact handler.
 
-## Files
+---
 
-| File | Notes |
-|---|---|
-| `index.html` | Home (`/Home`) |
-| `about.html` | About |
-| `services.html` | Services |
-| `qba-courses.html` | QBA Courses |
-| `contact.html` | Contact — form keeps the original behaviour (1.5 s → "Thank You!", no real send) |
-| `assets/style.css` | Original Base44 CSS bundle |
-| `assets/app.js` | Mobile nav toggle + contact-form success behaviour |
-| `assets/img-*.png/jpg` | All images downloaded from Base44 / Unsplash / Supabase |
+## Structure
 
-## Local preview
+```text
+lifebuoyaba/
+├── src/
+│   ├── partials/              ← Shared EN & AR headers/footers (single source of truth)
+│   └── pages/                 ← Page bodies (EN + legal + 404 + ar/)
+├── assets/
+│   ├── style.css              ← Original Tailwind bundle
+│   ├── brand.css              ← Unified brand tokens (mirrors Lifebuoy-Academy _tokens.scss) + Cairo RTL
+│   ├── app.js                 ← Bilingual mobile nav, ?service= prefill, fetch('contact.php')
+│   ├── fonts/                 ← Self-hosted Cairo WOFF2 (SIL OFL)
+│   ├── favicon.ico / .png     ← Official lightweight favicons
+│   └── *.jpg / *.webp         ← Original JPEGs + WebP counterparts (45.5% smaller)
+├── tools/
+│   ├── build.js               ← Generates all 12 HTML pages, sitemap.xml, robots.txt
+│   ├── optimize-images.php    ← Generates WebP images via PHP GD
+│   └── local-server.ps1       ← Start/stop/status helper (port 4174)
+├── docs/
+│   ├── 001-baseline-audit-2026-12-23.md
+│   ├── 002-execution-report-2026-12-23.md
+│   └── DEPLOY.md
+├── contact.php                ← Zero-dependency Hostinger SMTP-over-SSL form handler
+├── contact-config.example.php ← Copy to contact-config.php (gitignored) on production
+├── .htaccess                  ← HTTPS + non-www 301, /learn/ 301, legacy Base44 301, security headers
+├── serve.js                   ← Local preview server (includes mock POST /contact.php)
+└── verify.js                  ← Quality, SEO, link, and forbidden-domain gate
+```
+
+## Generated Pages
+
+- **English:** `index.html`, `about.html`, `services.html`, `qba-courses.html`, `contact.html`
+- **Legal & Compliance:** `privacy.html`, `terms.html`, `hipaa.html`, `refund-policy.html`, `404.html`
+- **Arabic (RTL):** `ar/index.html`, `ar/qba-courses.html`
+
+## Common Commands
 
 ```bat
+:: Rebuild WebP assets (only needed when adding/replacing JPGs)
+php tools/optimize-images.php
+
+:: Build all HTML pages + sitemap.xml + robots.txt
+node tools/build.js
+
+:: Run all quality, SEO, HTML, and asset checks
+node verify.js
+
+:: Local preview (http://127.0.0.1:4174/)
 node serve.js 4174
 ```
 
-Then open `http://127.0.0.1:4174/`.
+## Documentation & Deployment
 
-## Deploy to Hostinger
-
-1. Upload the whole folder to `public_html/` (or a test subfolder) with hPanel File Manager (ZIP + extract) or FTP.
-2. Open the temporary URL and check all five pages, mobile width, images and the contact form.
-3. When the permanent domain is ready: point its DNS to this Hostinger account, enable free SSL, then replace
-   the placeholder domain in `sitemap.xml` and in the `og:url`/canonical tags (if present) and re-upload.
-
-Keep the Base44 app live as a backup until the new site is signed off.
+- Baseline audit (before changes): [docs/001-baseline-audit-2026-12-23.md](docs/001-baseline-audit-2026-12-23.md)
+- Execution report (after changes): [docs/002-execution-report-2026-12-23.md](docs/002-execution-report-2026-12-23.md)
+- Production deployment & rollback: [docs/DEPLOY.md](docs/DEPLOY.md)

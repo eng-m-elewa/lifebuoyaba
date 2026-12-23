@@ -1,0 +1,11 @@
+# Local secrets & environment configuration
+contact-config.php
+
+# Temporary archives & packages
+*.zip
+*.tar.gz
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
