@@ -31,10 +31,7 @@ const localBusinessSchema = {
   email: 'info@lifebuoyaba.com',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '8311 Kinsley Mill Pl',
-    addressLocality: 'Gainesville',
     addressRegion: 'VA',
-    postalCode: '20155',
     addressCountry: 'US'
   },
   areaServed: ['Virginia, USA', 'Dubai, UAE', 'Qatar', 'Egypt', 'Saudi Arabia'],
